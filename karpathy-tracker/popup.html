@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Karpathy Tracker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <header>
+      <div class="header-left">
+        <img src="icons/icon48.png" class="header-logo" alt="logo" />
+        <div>
+          <div class="header-title">Karpathy Tracker</div>
+          <div class="header-sub" id="last-updated">Loading...</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-refresh" title="Refresh now">&#8635;</button>
+        <button class="icon-btn" id="btn-settings" title="Settings">&#9881;</button>
+      </div>
+    </header>
+
+    <!-- No token notice -->
+    <div class="notice" id="notice-no-token" style="display:none">
+      <span>&#9888;</span>
+      Twitter data requires a Bearer token.
+      <button id="btn-setup">Set up</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="twitter">&#120143; Tweets</button>
+      <button class="tab" data-tab="github">&#9729; GitHub</button>
+    </div>
+
+    <!-- ── TWITTER TAB ── -->
+    <div class="tab-content active" id="tab-twitter">
+
+      <div id="twitter-no-data" class="empty-state" style="display:none">
+        <div class="empty-icon">&#120143;</div>
+        <div>Add your Twitter Bearer token in Settings to see tweets.</div>
+        <button class="btn-primary small" id="btn-setup-2">Open Settings</button>
+      </div>
+
+      <div id="twitter-error" class="error-banner" style="display:none"></div>
+
+      <!-- Profile strip -->
+      <div class="profile-strip" id="profile-strip" style="display:none">
+        <img class="avatar" id="tw-avatar" src="" alt="avatar" />
+        <div class="profile-info">
+          <div class="profile-name" id="tw-name"></div>
+          <div class="profile-handle" id="tw-handle"></div>
+          <div class="profile-followers" id="tw-followers"></div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span class="section-title">&#128293; Trending</span>
+        <span class="section-hint">by engagement</span>
+      </div>
+      <div id="trending-list"></div>
+
+      <div class="section-header">
+        <span class="section-title">&#128336; Latest</span>
+      </div>
+      <div id="latest-list"></div>
+    </div>
+
+    <!-- ── GITHUB TAB ── -->
+    <div class="tab-content" id="tab-github">
+      <div id="github-no-data" class="empty-state" style="display:none">
+        <div class="empty-icon">&#9729;</div>
+        <div>GitHub data is loading...</div>
+      </div>
+
+      <!-- Profile strip -->
+      <div class="gh-profile">
+        <a class="gh-profile-link" href="https://github.com/karpathy" target="_blank">github.com/karpathy</a>
+      </div>
+
+      <div class="section-header">
+        <span class="section-title">&#11088; Top Repositories</span>
+        <span class="section-hint">by stars</span>
+      </div>
+      <div id="github-list"></div>
+    </div>
+
+    <div class="footer">
+      Refreshes every 30 min &middot; Low CPU mode
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

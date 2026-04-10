@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Translate to Kannada</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        margin: 0;
+        width: 340px;
+        font: 13px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      }
+      .wrap { padding: 12px; display: grid; gap: 10px; }
+      h1 { margin: 0; font-size: 14px; }
+      p { margin: 0; color: #666; }
+      .card {
+        border: 1px solid rgba(128,128,128,0.25);
+        border-radius: 10px;
+        padding: 10px;
+        display: grid;
+        gap: 8px;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 12px;
+        background: #1a73e8;
+        color: white;
+        font-weight: 600;
+      }
+      button:disabled { opacity: 0.6; cursor: default; }
+      .muted { color: #666; font-size: 12px; }
+      .status { font-size: 12px; }
+      textarea {
+        width: 100%;
+        min-height: 90px;
+        resize: vertical;
+        padding: 8px;
+        border-radius: 10px;
+        border: 1px solid rgba(128,128,128,0.25);
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Translate selection → Kannada</h1>
+      <div class="card">
+        <div class="muted">Tip: select text on the page, then right-click → “Translate selection to Kannada”.</div>
+        <button id="btn">Translate current selection</button>
+        <div class="status" id="status"></div>
+        <textarea id="out" placeholder="Kannada translation will appear here…" readonly></textarea>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
+

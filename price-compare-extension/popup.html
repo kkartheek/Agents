@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Best Price Finder</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { margin: 0; width: 420px; font: 13px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+      .wrap { padding: 12px; display: grid; gap: 10px; }
+      header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+      h1 { margin: 0; font-size: 14px; }
+      a { color: #1a73e8; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .row { display: flex; gap: 8px; }
+      input[type="text"] {
+        flex: 1;
+        border-radius: 10px;
+        border: 1px solid rgba(128,128,128,0.25);
+        padding: 10px;
+        background: transparent;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 12px;
+        background: #1a73e8;
+        color: #fff;
+        font-weight: 700;
+      }
+      button.secondary { background: rgba(128,128,128,0.2); color: inherit; }
+      button:disabled { opacity: 0.6; cursor: default; }
+      .status { font-size: 12px; color: #666; }
+      .best {
+        border: 1px solid rgba(128,128,128,0.25);
+        border-radius: 12px;
+        padding: 10px;
+        display: grid;
+        gap: 6px;
+      }
+      .bestTitle { font-weight: 800; }
+      .list { display: grid; gap: 8px; }
+      .card {
+        display: grid;
+        grid-template-columns: 44px 1fr auto;
+        gap: 10px;
+        align-items: center;
+        border: 1px solid rgba(128,128,128,0.25);
+        border-radius: 12px;
+        padding: 8px;
+      }
+      .thumb {
+        width: 44px; height: 44px;
+        border-radius: 10px;
+        background: rgba(128,128,128,0.15);
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        color: #666;
+        font-size: 10px;
+      }
+      .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .meta { display: grid; gap: 2px; }
+      .title { font-weight: 700; }
+      .sub { font-size: 12px; color: #666; display: flex; gap: 10px; flex-wrap: wrap; }
+      .pill { border: 1px solid rgba(128,128,128,0.25); border-radius: 999px; padding: 2px 8px; font-size: 11px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Best Price Finder</h1>
+        <a href="#" id="openOptions">Options</a>
+      </header>
+
+      <div class="row">
+        <input id="q" type="text" placeholder="Search product (e.g., iPhone 15 128GB)..." />
+        <button id="go">Search</button>
+      </div>
+
+      <div class="row">
+        <button id="fromPage" class="secondary">Use selected text</button>
+        <button id="openFull" class="secondary">Open full results</button>
+      </div>
+
+      <div class="status" id="status"></div>
+      <div id="best" class="best" style="display:none;"></div>
+      <div id="list" class="list"></div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
+

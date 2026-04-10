@@ -1,0 +1,334 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IRCTC Booking Helper</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --blue: #0b2f67;
+        --orange: #f58220;
+        --border: #d7deea;
+        --muted: #61708a;
+        --bg: #f5f7fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        width: 430px;
+        font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: #182336;
+      }
+
+      .wrap {
+        padding: 14px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .hero,
+      .card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, var(--blue), #1a4ca4);
+        color: #fff;
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 16px;
+        margin-bottom: 4px;
+      }
+
+      h2 {
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .hero .muted {
+        color: rgba(255, 255, 255, 0.84);
+      }
+
+      .grid {
+        display: grid;
+        gap: 10px;
+      }
+
+      .grid.two {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      label {
+        display: grid;
+        gap: 5px;
+        font-weight: 600;
+      }
+
+      input,
+      select,
+      button {
+        font: inherit;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 9px 10px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #fff;
+      }
+
+      .passenger-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .passenger {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px;
+        display: grid;
+        gap: 10px;
+        background: #fbfcff;
+      }
+
+      .passenger-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .actions,
+      .inline-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      button.primary {
+        background: var(--orange);
+        color: #fff;
+      }
+
+      button.secondary {
+        background: var(--blue);
+        color: #fff;
+      }
+
+      button.ghost {
+        background: #edf2fb;
+        color: var(--blue);
+      }
+
+      button.danger {
+        background: #fff0f0;
+        color: #bb2f2f;
+      }
+
+      .status {
+        min-height: 18px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .status.error {
+        color: #c03636;
+      }
+
+      .checkbox {
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+      }
+
+      .checkbox input {
+        width: auto;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="hero">
+        <h1>IRCTC Ticket Booking Helper</h1>
+        <p class="muted">Fill trip, login, passenger, train and coach details from one popup.</p>
+      </section>
+
+      <section class="card">
+        <h2>Trip Details</h2>
+        <div class="grid two">
+          <label>
+            From
+            <input id="source" type="text" placeholder="KSR BENGALURU" />
+          </label>
+          <label>
+            To
+            <input id="destination" type="text" placeholder="GUNTUR JN" />
+          </label>
+        </div>
+        <div class="grid two">
+          <label>
+            DD/MM/YYYY
+            <input
+              id="journeyDate"
+              type="text"
+              inputmode="numeric"
+              placeholder="DD/MM/YYYY"
+              maxlength="10"
+              autocomplete="off"
+            />
+          </label>
+          <label>
+            Coach Preference
+            <select id="coachPreference">
+              <option value="">Select coach</option>
+              <option value="SL">Sleeper (SL)</option>
+              <option value="3A">AC 3 Tier (3A)</option>
+              <option value="2A">AC 2 Tier (2A)</option>
+              <option value="1A">AC First Class (1A)</option>
+              <option value="CC">Chair Car (CC)</option>
+              <option value="EC">Executive Chair Car (EC)</option>
+              <option value="2S">Second Sitting (2S)</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid two">
+          <label>
+            Train Number
+            <input id="trainNumber" type="text" placeholder="18464" />
+          </label>
+          <label>
+            Quota
+            <input id="quota" type="text" placeholder="GENERAL" value="GENERAL" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Login Details</h2>
+        <div class="grid two">
+          <label>
+            User Name
+            <input id="username" type="text" placeholder="IRCTC user name" />
+          </label>
+          <label>
+            Password
+            <input id="password" type="password" placeholder="IRCTC password" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="passenger-head">
+          <h2>Passengers</h2>
+          <button id="addPassenger" class="ghost" type="button">Add Passenger</button>
+        </div>
+        <div id="passengerList" class="passenger-list"></div>
+      </section>
+
+      <section class="card">
+        <h2>Automation Options</h2>
+        <div class="grid">
+          <label class="checkbox">
+            <input id="autoSearch" type="checkbox" checked />
+            <span>Auto click search trains on the home page</span>
+          </label>
+          <label class="checkbox">
+            <input id="autoSelectTrain" type="checkbox" checked />
+            <span>Auto choose the train number and coach when results are shown</span>
+          </label>
+          <label class="checkbox">
+            <input id="autoFillPassengers" type="checkbox" checked />
+            <span>Auto fill passenger rows on the booking form</span>
+          </label>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="saveProfile" class="secondary" type="button">Save</button>
+        <button id="fillCurrentPage" class="primary" type="button">Fill Current Page</button>
+        <button id="startAgent" class="primary" type="button">Start Agent</button>
+        <button id="stopAgent" class="ghost" type="button">Stop Agent</button>
+        <button id="openIrctc" class="ghost" type="button">Open IRCTC</button>
+        <button id="clearForm" class="danger" type="button">Clear</button>
+      </div>
+
+      <div id="status" class="status"></div>
+    </div>
+
+    <template id="passengerTemplate">
+      <div class="passenger">
+        <div class="passenger-head">
+          <strong class="passenger-title">Passenger</strong>
+          <button class="danger remove-passenger" type="button">Remove</button>
+        </div>
+        <div class="grid two">
+          <label>
+            Name
+            <input data-field="name" type="text" placeholder="Passenger name" />
+          </label>
+          <label>
+            Age
+            <input data-field="age" type="number" min="0" max="120" placeholder="Age" />
+          </label>
+        </div>
+        <div class="grid two">
+          <label>
+            Sex
+            <select data-field="sex">
+              <option value="">Select</option>
+              <option value="M">Male</option>
+              <option value="F">Female</option>
+              <option value="T">Transgender</option>
+            </select>
+          </label>
+          <label>
+            Birth Preference
+            <select data-field="birthPreference">
+              <option value="">No Preference</option>
+              <option value="LB">Lower Berth</option>
+              <option value="MB">Middle Berth</option>
+              <option value="UB">Upper Berth</option>
+              <option value="SL">Side Lower</option>
+              <option value="SU">Side Upper</option>
+              <option value="WS">Window Seat</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </template>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Karpathy Tracker — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <div class="logo-row">
+        <img src="icons/icon48.png" class="logo" alt="logo" />
+        <div>
+          <h1>Karpathy Tracker</h1>
+          <p class="subtitle">Settings</p>
+        </div>
+      </div>
+
+      <section>
+        <h2>Twitter / X Bearer Token</h2>
+        <p class="help">
+          Reading tweets requires the <strong>Twitter API Basic plan ($100/month)</strong> or higher.
+          The free developer tier only allows posting — not reading other users' timelines.
+          <br /><br />
+          If you have a Basic or Pro plan, get your Bearer Token from the
+          <a href="https://developer.twitter.com/en/portal/dashboard" target="_blank">Twitter Developer Portal</a>.
+        </p>
+        <div class="tier-notice">
+          <strong>&#9888; Free tier = GitHub only.</strong> Without a paid Twitter API plan, only the GitHub tab will populate. GitHub data requires no token at all.
+        </div>
+        <ol class="steps">
+          <li>Go to <strong>developer.twitter.com</strong> and sign in.</li>
+          <li>Upgrade your app to <strong>Basic</strong> tier or higher.</li>
+          <li>Under <strong>Keys and Tokens</strong>, copy your <strong>Bearer Token</strong>.</li>
+          <li>Paste it below and click Save.</li>
+        </ol>
+        <div class="field">
+          <label for="bearer-token">Bearer Token</label>
+          <input type="password" id="bearer-token" placeholder="AAAA..." autocomplete="off" />
+          <button class="btn-toggle" id="btn-toggle-vis">Show</button>
+        </div>
+        <div class="field-hint" id="token-status"></div>
+      </section>
+
+      <section>
+        <h2>Refresh Interval</h2>
+        <p class="help">How often background data is refreshed. Lower values increase API usage.</p>
+        <div class="field inline">
+          <label for="refresh-interval">Every</label>
+          <input type="number" id="refresh-interval" min="10" max="1440" value="30" style="width:70px" />
+          <span>minutes</span>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button class="btn-save" id="btn-save">Save &amp; Refresh</button>
+        <span class="save-status" id="save-status"></span>
+      </div>
+
+      <section class="info-section">
+        <h2>GitHub</h2>
+        <p class="help">
+          GitHub data uses the public API — no token needed. It fetches
+          <strong>github.com/karpathy</strong>'s repositories sorted by stars.
+        </p>
+      </section>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

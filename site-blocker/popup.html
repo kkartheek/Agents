@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiteBlocker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo">
+        <span class="logo-icon">🚫</span>
+        <span class="logo-text">SiteBlocker</span>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="block">Block Site</button>
+      <button class="tab" data-tab="allow">Temp Allow</button>
+      <button class="tab" data-tab="list">Active Rules</button>
+    </div>
+
+    <!-- Block Tab -->
+    <div class="tab-content active" id="tab-block">
+      <div class="form-group">
+        <label>Website</label>
+        <div class="input-row">
+          <input type="text" id="block-hostname" placeholder="example.com" />
+          <button class="btn-sm" id="btn-use-current-block">Current</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Block duration</label>
+        <div class="duration-options">
+          <button class="dur-btn" data-min="30">30m</button>
+          <button class="dur-btn" data-min="60">1h</button>
+          <button class="dur-btn" data-min="120">2h</button>
+          <button class="dur-btn" data-min="240">4h</button>
+          <button class="dur-btn" data-min="480">8h</button>
+          <button class="dur-btn" data-min="1440">1d</button>
+          <button class="dur-btn dur-permanent" data-min="0">Permanent</button>
+        </div>
+        <div class="custom-duration">
+          <input type="number" id="block-custom-min" placeholder="Custom minutes" min="1" />
+        </div>
+      </div>
+      <button class="btn-primary" id="btn-block">Block Website</button>
+      <div class="message" id="block-message"></div>
+    </div>
+
+    <!-- Temp Allow Tab -->
+    <div class="tab-content" id="tab-allow">
+      <p class="info-text">Temporarily unblock a blocked site, then block it again automatically.</p>
+      <div class="form-group">
+        <label>Website</label>
+        <div class="input-row">
+          <input type="text" id="allow-hostname" placeholder="example.com" />
+          <button class="btn-sm" id="btn-use-current-allow">Current</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Allow for</label>
+        <div class="duration-options">
+          <button class="dur-btn allow-dur-btn" data-min="5">5m</button>
+          <button class="dur-btn allow-dur-btn" data-min="10">10m</button>
+          <button class="dur-btn allow-dur-btn" data-min="15">15m</button>
+          <button class="dur-btn allow-dur-btn" data-min="30">30m</button>
+          <button class="dur-btn allow-dur-btn" data-min="60">1h</button>
+        </div>
+        <div class="custom-duration">
+          <input type="number" id="allow-custom-min" placeholder="Custom minutes" min="1" />
+        </div>
+      </div>
+      <button class="btn-primary btn-allow" id="btn-allow">Allow Temporarily</button>
+      <div class="message" id="allow-message"></div>
+    </div>
+
+    <!-- Rules List Tab -->
+    <div class="tab-content" id="tab-list">
+      <div id="rules-list">
+        <div class="empty-state">No active rules</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

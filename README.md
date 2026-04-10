@@ -1,14 +1,14 @@
-# Autograding Example: Python
-This example project is written in Python, and tested with pytest.
-
 ### The assignment
-The tests are failing right now because the method isn't outputting the correct string. Fixing this up will make the tests green.
+
+- Show unread emails from "all" email accounts (I have like 10) in a list
+- Show Andrej Karpathy's latest like or tweet
+- Translate a few lines on the current page into German or Kannada
+- Show the latest TV series on "all" OTT networks
+- A Chrome Screen Saver that shows Jokes on AI or Beautiful Quotes
+- A plugin that finds the price of the product you're looking at on Amazon on different websites
+- Dark or Un-Dark Themer
+- Fill in any form on the internet using your data (sometimes a fake one, just to get rid of spam)
 
 ### Setup command
-`sudo -H pip3 install pytest`
+https://www.youtube.com/watch?v=MR-bKJycm40
 
-### Run command
-`pytest`
-
-### Notes
-- pip's install path is not included in the PATH var by default, so without installing via `sudo -H`, pytest would be unaccessible.

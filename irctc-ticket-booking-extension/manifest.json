@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "IRCTC Ticket Booking Helper",
+  "version": "1.0.0",
+  "description": "Prepare trip details, passengers, login info, and coach preference for IRCTC booking pages.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.irctc.co.in/*",
+    "https://irctc.co.in/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "IRCTC Booking Helper",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.irctc.co.in/*",
+        "https://irctc.co.in/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Selection → Kannada Translator",
+  "version": "1.0.0",
+  "description": "Translate selected English or German text into Kannada.",
+  "permissions": ["contextMenus", "scripting", "activeTab"],
+  "host_permissions": [
+    "https://translate.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Translate selection to Kannada",
+    "default_popup": "popup.html"
+  }
+}
+
