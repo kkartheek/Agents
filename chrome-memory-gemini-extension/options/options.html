@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Memory Monitor Options</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="header">
+        <div>
+          <div class="title">Memory Monitor</div>
+          <div class="subtitle">Ollama configuration</div>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="field">
+          <label for="apiKey">Ollama Model</label>
+          <input id="apiKey" type="text" autocomplete="off" placeholder="e.g. gemma4" />
+          <div class="hint">
+            Stored in Chrome storage. Ensure Ollama is running locally at http://localhost:11434.
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button id="saveBtn" class="primary">Save</button>
+        </div>
+
+        <div class="status" id="statusText"></div>
+      </section>
+
+      <section class="card">
+        <div class="hint">
+          After saving, open the extension popup and click <b>Run now</b>.
+        </div>
+      </section>
+    </main>
+
+    <script src="./options.js"></script>
+  </body>
+</html>
+

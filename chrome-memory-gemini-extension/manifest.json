@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Chrome Memory Monitor",
+  "version": "1.0.0",
+  "description": "Uses Ollama function calling to assess Chrome memory usage and show a color-coded health indicator.",
+  "action": {
+    "default_title": "Memory Monitor",
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "service_worker": "background/service_worker.js",
+    "type": "module"
+  },
+  "options_page": "options/options.html",
+  "permissions": ["storage", "alarms", "system.memory", "processes"],
+  "host_permissions": ["http://127.0.0.1:11434/*", "http://localhost:11434/*"]
+}
+
